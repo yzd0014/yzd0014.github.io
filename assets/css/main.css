@@ -74,6 +74,9 @@ img{display:block;max-width:100%;height:auto}
 .project-grid,.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px;margin:26px 0 0}
 .project-card{display:block;min-width:0}
 .project-card figure,.type-art{aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:white}
+.type-art .reader-writer{width:100%;color:inherit;container-type:inline-size}
+.type-art .reader-writer span.latex{font-size:12cqw;line-height:1}
+.type-art .reader-writer span.arrow{font-size:18cqw}
 .project-card figure{position:relative}
 .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .24s}
 .type-art{display:grid;place-items:center;font:550 3.5rem var(--serif);background:var(--tint);color:var(--accent)}

@@ -2,7 +2,27 @@
   {% if project.img %}
     {% include figure.liquid loading="lazy" path=project.img alt="" class="card-img" %}
   {% else %}
-    <div class="type-art" aria-hidden="true">{% case project.permalink %}{% when '/sync.html' %}<span class="latex">\mathrm{R}\rightleftarrows\mathrm{W}</span>{% when '/ios.html' %}@{% when '/poisson.html' %}<span class="latex">-\Delta u</span>{% else %}{{ project.title | slice: 0, 1 }}{% endcase %}</div>
+    <div class="type-art" aria-hidden="true">
+      {% case project.permalink %}
+        {% when '/sync.html' %}
+          <div class="diagram reader-writer">
+            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <rect x="62" y="31" width="116" height="74" rx="10"/>
+              <rect x="222" y="31" width="116" height="74" rx="10"/>
+              <!-- Two openings in the top edge line up with the read and write arrows. -->
+              <path d="M94 195H72Q62 195 62 205V259Q62 269 72 269H328Q338 269 338 259V205Q338 195 328 195H306 M146 195H254"/>
+            </svg>
+            <span class="latex" style="left:30%;top:23%">\mathrm{R}</span>
+            <span class="latex" style="left:70%;top:23%">\mathrm{W}</span>
+            <span class="latex arrow" style="left:30%;top:50%">\uparrow</span>
+            <span class="latex arrow" style="left:70%;top:50%">\downarrow</span>
+            <span class="latex" style="left:50%;top:77.5%">\mathrm{Data}</span>
+          </div>
+        {% when '/ios.html' %}@
+        {% when '/poisson.html' %}<span class="latex">-\Delta u</span>
+        {% else %}{{ project.title | slice: 0, 1 }}
+      {% endcase %}
+    </div>
   {% endif %}
   <div class="card-body">
     <h3>{{ project.card_title | default: project.title | escape }}</h3>
