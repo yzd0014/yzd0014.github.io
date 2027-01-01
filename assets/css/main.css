@@ -170,11 +170,15 @@ figcaption{margin-top:6px}
 .equations {max-width:79ch;padding:24px 28px;margin:32px 0;background:var(--tint);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
 .equations h3 {font:600 .97rem Public, sans-serif;color:var(--accent)}
 .equations h3:not(:first-child){margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.equations .latex {overflow-x:auto;overflow-y:hidden;font-size:1.02rem;color:var(--ink)}
+div.latex{max-width:100%;overflow-x:auto;overflow-y:hidden;color:var(--ink)}
+.equations div.latex,.math-system{font-size:1.02rem}
+.equations blockquote{margin:0;font-size:.97rem;line-height:1.75}
+.math-figure figcaption{margin-top:1em;text-align:right;font-size:.81rem}
+.math-figure .katex-display>.katex{text-align:center}
 .equations .katex-display {margin:.75em 0}
-.equations .katex-display>.katex {text-align:left}
+.solvers .katex-display>.katex {text-align:left}
 .latex .katex {font-size:1.13em}
-@media (max-width:560px){.equations{padding:16px 10px}.equations .latex{font-size:clamp(.7rem,3.65vw,1rem)}}
+@media (max-width:560px){.equations{padding:16px 10px}.equations div.latex,.math-system{font-size:clamp(.69rem,3.5vw,1rem)}}
 
 .mechanics,.moment{max-width:79ch}
 .diagram{position:relative;width:min(100%,400px);margin-inline:auto;color:var(--ink)}
@@ -183,6 +187,6 @@ figcaption{margin-top:6px}
 @media(min-width:720px){
   .solvers{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center}
   .solvers h3:not(:first-child){margin:0;padding:0;border:0}
-  .solvers .latex{grid-column:2;font-size:1.1rem}
+  .solvers div.latex{grid-column:2;font-size:1.1rem}
   .solvers .latex:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 }

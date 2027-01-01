@@ -1,19 +1,43 @@
 ---
 layout: post
+math: true
 title: Why We Can Add Angular Velocity with an Axis-Angle Representation but Not Orientation
 permalink: /blog/why-we-can-add-agular-velocity-with-aix-angle-representation-but-not-orientation/
 ---
 
 <div class="copy">In a physics engine, both an object's orientation and angular velocity can have an axis-angle representation (a 3D vector) because both of them are rotations. In fact, the difference between orientation and angular velocity is that angular velocity is a rotation in the context of unit time, and orientation is simply a rotation. When we pile two rotations, we can't simply sum the two vectors that represent the corresponding rotations simply because vector math is commutative, but the composition of rotations is not, and we have to use a matrix or quaternion to do so. On the other hand, we can pile two angular velocities by adding them together, and the proof in the following excerpt is straightforward.</div>
 
-<figure><a href="/assets/img/pmjwikb.jpg"><img src="/assets/img/pmjwikb.jpg" alt="Why We Can Add Angular Velocity with an Axis-Angle Representation but Not Orientation" loading="lazy"></a></figure>
+<figure class="equations math-figure">
+  <blockquote cite="/assets/img/pmjwikb.jpg">
+    <h3>Addition of Angular Velocities</h3>
+    <p>A final basic property of angular velocities that is worth mentioning is that relative angular velocities add in the same way that relative translational velocities. We know (in the framework of classical mechanics) that if two frames <span class="latex">2</span> and <span class="latex">1</span> have relative velocity <span class="latex">\mathbf{v}_{21}</span> and if a body <span class="latex">3</span> has velocity <span class="latex">\mathbf{v}_{32}</span> relative to frame <span class="latex">2</span>, then the velocity of <span class="latex">3</span> relative to frame <span class="latex">1</span> is just the sum</p>
+    <div class="latex">
+      \mathbf{v}_{31} = \mathbf{v}_{32} + \mathbf{v}_{21}. \tag{9.24}
+    </div>
+    <p>Suppose instead that frame <span class="latex">2</span> is rotating with angular velocity <span class="latex">\boldsymbol{\omega}_{21}</span> relative to frame <span class="latex">1</span> (both frames with the same origin <span class="latex">O</span>) and that body <span class="latex">3</span> is rotating (about <span class="latex">O</span>) with angular velocities <span class="latex">\boldsymbol{\omega}_{31}</span> and <span class="latex">\boldsymbol{\omega}_{32}</span> relative to frames <span class="latex">1</span> and <span class="latex">2</span>. Now consider any point <span class="latex">\mathbf{r}</span> fixed in body <span class="latex">3</span>. Its translational velocities relative to frames <span class="latex">1</span> and <span class="latex">2</span> must satisfy <span class="latex">(9.24)</span>. According to <span class="latex">(9.22)</span> this means that</p>
+    <div class="latex">
+      \begin{aligned}
+        \boldsymbol{\omega}_{31}\times\mathbf{r}
+          &amp;= (\boldsymbol{\omega}_{32}\times\mathbf{r})
+               + (\boldsymbol{\omega}_{21}\times\mathbf{r}) \\
+          &amp;= (\boldsymbol{\omega}_{32}+\boldsymbol{\omega}_{21})\times\mathbf{r}
+      \end{aligned}
+    </div>
+    <p>and, since this must be true for any <span class="latex">\mathbf{r}</span>, it follows that</p>
+    <div class="latex">
+      \boldsymbol{\omega}_{31} = \boldsymbol{\omega}_{32}+\boldsymbol{\omega}_{21}. \tag{9.25}
+    </div>
+    <p>That is, angular velocities add in the same way as translational velocities.</p>
+  </blockquote>
+  <figcaption><a href="/assets/img/pmjwikb.jpg">Original excerpt</a></figcaption>
+</figure>
 
-<div class="copy">Now the question is, why can we sometimes sum two rotation vectors but sometimes not? <strong>This is because if two rotations are small enough, the sum of the two rotation vectors will be infinitely close to the composition of two quaternions.</strong> As an analogy, when an arc is small enough, it can be treated as a straight line. There is a very <a href="http://www.mathoman.com/en/index.php/1537-axis-and-angle-of-the-composition-of-two-rotations">good article</a> to visualize compositions of rotations. One conclusion from this article is that if the circle containing the arc AC represents the result of merging two rotations, then the circle containing the arc C"A" will be the result of merging the same two rotations in a swapped order. As the two rotations that are merged become smaller and smaller, plane AOC will be parallel to plane C"OA", and the composition of two rotations becomes commutative.</div>
+<div class="copy">Now the question is, why can we sometimes sum two rotation vectors but sometimes not? <strong>This is because if two rotations are small enough, the sum of the two rotation vectors will be infinitely close to the composition of two quaternions.</strong> As an analogy, when an arc is small enough, it can be treated as a straight line. There is a very <a href="http://www.mathoman.com/en/index.php/1537-axis-and-angle-of-the-composition-of-two-rotations">good article</a> to visualize compositions of rotations. One conclusion from this article is that if the circle containing the arc <span class="latex">AC</span> represents the result of merging two rotations, then the circle containing the arc <span class="latex">C''A''</span> will be the result of merging the same two rotations in a swapped order. As the two rotations that are merged become smaller and smaller, plane <span class="latex">AOC</span> will be parallel to plane <span class="latex">C''OA''</span>, and the composition of two rotations becomes commutative.</div>
 
-<figure><a href="/assets/img/composition-rotations-axis-angle-2.png"><img src="/assets/img/composition-rotations-axis-angle-2.png" alt="Why We Can Add Angular Velocity with an Axis-Angle Representation but Not Orientation" loading="lazy"></a></figure>
+<figure><a href="/assets/img/composition-rotations-axis-angle-2.png"><img src="/assets/img/composition-rotations-axis-angle-2.png" alt="Intersecting rotation arcs AC and C″A″ about O, showing two orders of composition" loading="lazy"></a></figure>
 
 <div class="copy">In physics-based animation, our numeric solution will be infinitely close to the analytical solution if we are using an infinitesimal time step. When angular velocity is paired with a small time step, rotation itself will also be small, which makes the fact that we can add angular velocity vectors perfectly reasonable. Furthermore, I did an experiment in Unity by using PD control. The standard way to generate the angle difference in order to compute the proportional part is to use either matrices or quaternions. In the excerpt down below, I simply use vector math, and it will generate exactly the same result as using matrices or quaternions (i.e., in the video down below, the targets are exactly reached). This is because both the physics body and the reference body have the same initial state. No large state difference can be created within each time step I am using, so the state/angle difference computed by vector math is accurate enough to drive the physics body to reduce this state difference. In fact, whenever the state difference is reduced, it will make vector math more accurate and closer to the standard golden solution.</div>
 
-<figure><a href="/assets/img/vectormath.png"><img src="/assets/img/vectormath.png" alt="Why We Can Add Angular Velocity with an Axis-Angle Representation but Not Orientation" loading="lazy"></a></figure>
+<figure><a href="/assets/img/vectormath.png"><img src="/assets/img/vectormath.png" alt="Unity C# code for comparing local rotation vectors in the PD controller" loading="lazy"></a></figure>
 
 {% include video.liquid src="https://www.youtube.com/embed/OOAeWTOp7ms?wmode=opaque" number=1 %}

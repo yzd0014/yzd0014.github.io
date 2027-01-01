@@ -1,5 +1,6 @@
 ---
 layout: project
+math: true
 title: Implementation of Selective Repeat Protocol
 card_title: Implementation of Selective Repeat Protocol
 description: Java
@@ -15,7 +16,7 @@ github: https://github.com/yzd0014/Selective-Repeat-Protocol
 <div class="copy">I implemented the majority of the features of the Selective Repeat Protocol except the corruption of ACKs and the delay of ACKs. The Selective Repeat Protocol is a standard or algorithm in the transport layer that makes sure that all information is transferred successfully. The following are the features I achieved.<ul>
   <li>The client can receive packets in a different order than the one in which the server sends them, but data that is written to the client is guaranteed to be the same as what the server sends.</li>
   <li>A timer to resend packets after a certain interval without receiving an ACK from the client.</li>
-  <li>Sender window size is 4.</li>
+  <li>Sender window size is <span class="latex">4</span>.</li>
   <li>Handle an extremely high corruption rate of packets to prove the correctness and robustness of my code.</li>
 </ul></div>
 
