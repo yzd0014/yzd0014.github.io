@@ -7,6 +7,7 @@
 - Edit the biography in `_pages/about.md`.
 - Add papers to `_bibliography/papers.bib`. Set `selected = {true}` for the homepage. The separate research report lives in `_pages/spinal-networks.html` and `_includes/spinal.liquid`.
 - Copy a file from `_projects` to add a project. Give it a unique permalink. Use a category from `_pages/projects.html`. The optional `featured` number controls the homepage order.
+- For project cards that open a PDF directly, add a row to `_data/project_reports.yml` and point `redirect` to the PDF.
 - Blog posts go in `_posts/YYYY-MM-DD-slug.html` or Markdown files. Keep old permalinks unchanged.
 - Replace `assets/pdf/CV.pdf` to update the CV. Legacy links use their original paths under uploads/. Images and PDFs in this repository are public.
 
