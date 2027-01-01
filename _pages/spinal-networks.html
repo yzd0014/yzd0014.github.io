@@ -1,9 +1,17 @@
 ---
-layout: page
+layout: null
 title: Neuromorphic Control and Learning Through Spinal Networks
 permalink: /neuromorphic-control-and-learning-through-spinal-networks.html
-section: Research
+sitemap: false
 ---
-
-<a class="button" href="https://github.com/yzd0014/Spinal-Control">Source Code ↗</a>
-{% include document.liquid file="spinal-networks.pdf" %}
+{% assign paper_url = '/assets/pdf/spinal-networks.pdf' | relative_url -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url={{ paper_url }}">
+    <link rel="canonical" href="{{ paper_url | absolute_url }}">
+    <title>{{ page.title | escape }}</title>
+  </head>
+  <body><a href="{{ paper_url }}">{{ page.title | escape }} (PDF)</a></body>
+</html>
