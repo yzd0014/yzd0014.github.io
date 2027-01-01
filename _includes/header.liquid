@@ -1,6 +1,6 @@
 <header class="mast">
   <div class="container bar">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="/assets/img/axis.svg" width="36" height="36" alt="">{{ site.first_name }} {{ site.last_name }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="/assets/img/axis.svg?v=2" width="36" height="36" alt="">{{ site.first_name }} {{ site.last_name }}</a>
     <nav id="nav" aria-label="Main">
       {% assign sorted_pages = site.pages | sort: 'nav_order' %}
       {% for p in sorted_pages %}
