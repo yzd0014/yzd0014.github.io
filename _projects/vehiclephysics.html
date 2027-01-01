@@ -1,0 +1,21 @@
+---
+layout: project
+title: Impulse-based Constraint Solver
+card_title: Impulse-based Constraint Solver
+description: C++
+permalink: /vehiclephysics.html
+category: Physics & graphics
+importance: 2
+img: /assets/img/09_orig.png
+github: https://github.com/yzd0014/GameEngineV2/blob/Car/HaloGame_/Halo/cHalo.cpp
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/GameEngineV2/blob/Car/HaloGame_/Halo/cHalo.cpp">Source Code</a>)</h2>
+
+<div class="copy">This project is built upon GJK collision and EPA contact generation previously implemented. For this one, I implemented hinge joints and ball joints based on the same impulse-based constraint solver that is also used to resolve collisions. I put everything together into a car physics demo to showcase everything mentioned above.</div>
+<div class="copy">The impulse-based constraint solver works very well with the assumption that all position constraints are already satisfied. If this assumption doesn't hold true, it relies on a bias term to correct existing position errors. However, finding a proper bias term that both achieves stability and fixes position errors quickly can be tricky. For comparison, I previously implemented projective dynamics that is highly based on position-based dynamics. It tries to maintain positions within manifolds directly. As a result, I think projective dynamics/position dynamics is more resilient to users' abuse in an interactive simulation environment.</div>
+<div class="copy">Reference: <a href="https://danielchappuis.ch/download/ConstraintsDerivationRigidBody3D.pdf">https://danielchappuis.ch/download/ConstraintsDerivationRigidBody3D.pdf</a></div>
+
+<h2>Video Demo</h2>
+
+{% include video.liquid src="https://www.youtube.com/embed/3tkhytiuEKo?wmode=opaque" number=1 %}

@@ -1,0 +1,64 @@
+---
+layout: post
+math: true
+title: Thoughts on Zero Moment Point (ZMP)
+permalink: /blog/thoughts-on-zero-moment-point-zmp/
+---
+
+<div class="copy">While I was learning the concept of ZMP, some questions arose. In the following, I will discuss my current thoughts on some of those questions.</div>
+<div class="copy">As we know, in order to compute torque, we need to find distance vectors, and in order to find distance vectors, I need to know which axis or point we will rotate around. For a hinge joint, it is obvious that our rotation axis is the hinge joint itself. On the other hand, when there is no obvious constraint that can be used as a rotation axis, we simply choose the center of mass. The question is, why don't we always choose the center of mass if we can always find the center of mass for a rigid body? The answer is that the center of mass does always work in torque/moment analysis regardless of whether there is a constraint or not. We can think of a rigid body as consisting of multiple particles with different weights. The center of mass indicates mass distribution. Heavier particles are more reluctant to change their states, which results in rotation. Thus, it's reasonable to analyze rotation based on the center of mass. The following is a toy example to demonstrate how the center of mass will work when there is also a constraint present.</div>
+
+<figure class="mechanics">
+  <div class="diagram">
+    <svg viewBox="0 0 400 228" role="img" aria-label="Rod hinged on the left with upward forces at both ends and a downward force one-third of the way along the rod.">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <path d="M40 110H360"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M40 110V20m-6 9 6-9 6 9"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M360 110V20m-6 9 6-9 6 9M146.67 110V208m-6-9 6 9 6-9"/>
+        <path stroke="var(--muted)" stroke-width="1.2" d="M40 60H360M40 135H146.67M40 129V141M200 135H360M200 129V141M360 129V141"/>
+        <circle cx="40" cy="110" r="6" fill="var(--paper)" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="latex" style="left:21.75%;top:10.53%">F_3=2</span>
+    <span class="latex" style="left:79.00%;top:10.53%">F_1=1</span>
+    <span class="latex" style="left:49.25%;top:88.60%">F_2=3</span>
+    <span class="latex" style="left:50.00%;top:18.86%">1</span>
+    <span class="latex" style="left:23.25%;top:71.49%">\tfrac{1}{3}</span>
+    <span class="latex" style="left:70.00%;top:71.49%">\tfrac{1}{2}</span>
+  </div>
+</figure>
+
+<div class="copy">The rod above has a length of 1 and a weight of 1, and the mass is evenly distributed, so the center of mass is exactly in the middle. There is a hinge joint at the left end of the rod. Now we apply two forces. <span class="latex">F_1</span> is applied at the right end with a value of 1, and <span class="latex">F_2</span> is applied at the position that is 1/3 away from the hinge joint with a value of 3. We know that if the rod rotates, it will be around the hinge joint. Thus, <span class="latex">F_1</span> will generate a torque of 1 = 1*1, and <span class="latex">F_2</span> will generate a torque of 1 = 1/3*1, obviously in the opposite direction. As a result, the rod will remain balanced. On the other hand, we can also do our analysis based on the center of mass of the rod. Because the rod is stationary after we apply <span class="latex">F_1</span> and <span class="latex">F_2</span>, it means the hinge joint will generate a force of <span class="latex">F_3</span> = 2 in order to reach equilibrium regarding linear velocity. Now that we have the center of mass as our rotation point, <span class="latex">F_1</span> and <span class="latex">F_2</span> will generate two torques that are in the same direction. The total value is 1 = 1/2*1+ 1/6*3. <span class="latex">F_3</span> will generate a torque that has a value of 1 = 1/2 * 2 in the opposite direction. This means using the center of mass gives us the same net torque. <strong>In fact, we can also treat the hinge joint and the rod as a whole, and the hinge joint can be considered as a particle that is infinitely heavy. As a result, the hinge joint will be the center of mass, and <span class="latex">F_3</span> will have no impact on our analysis because the distance vector is 0. The rest of the analysis will be exactly the same as the analysis we did at the beginning of this paragraph.</strong></div>
+
+<figure><a href="/assets/img/zmp.png"><img src="/assets/img/zmp.png" alt="Thoughts on Zero Moment Point (ZMP)" loading="lazy"></a></figure>
+
+<div class="copy">The second question I have is, why do we have a term called "HdotG" in the equation above that is mentioned in every tutorial about ZMP? First, according to the explanation from Wiki, this term is the rate of the angular momentum, which essentially is also a moment. The unit for each term in the equation above does match. <strong>Furthermore, "mg" and "ma" are forces that cause the change in linear velocities. There will also be forces that will not result in a change in linear velocity but in a change in angular velocity. The moment caused by forces that make the center of mass of a rigid body reach an equilibrium state is independent of which point we choose as the rotation point.</strong> This can be proved by the following rod example, where <span class="latex">M_1</span> is the moment computed by using the center of mass and <span class="latex">M_2</span> is the moment computed by using a general point that is away from the center of mass by "x". Essentially, the reason why <span class="latex">M_1</span> equals <span class="latex">M_2</span> is simply that the forces that are applied to the two ends of the rod are equal and all the other unbalanced forces are already captured in the term "ma".</div>
+
+<figure class="mechanics">
+  <div class="diagram">
+    <svg viewBox="0 0 400 228" role="img" aria-label="Opposite forces at the ends of a rod. The second reference point lies a distance x to the right of the center of mass.">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <path d="M40 110H360"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M40 110V20m-6 9 6-9 6 9"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M360 110V200m-6-9 6 9 6-9"/>
+        <path stroke="var(--muted)" stroke-width="1.2" d="M40 79H360M360 73V85M156 73V85M156 140H268M156 134V146M268 134V146"/>
+        <circle cx="156" cy="110" r="4" fill="currentColor"/><circle cx="268" cy="110" r="4" fill="var(--detail)" stroke="var(--detail)"/>
+      </g>
+    </svg>
+    <span class="latex" style="left:16.50%;top:10.09%">F</span>
+    <span class="latex" style="left:84.00%;top:87.72%">F</span>
+    <span class="latex" style="left:24.50%;top:26.32%">a</span>
+    <span class="latex" style="left:64.50%;top:26.32%">b</span>
+    <span class="latex" style="left:39.00%;top:74.12%">\mathrm{COM}</span>
+    <span class="latex" style="left:53.00%;top:70.18%">x</span>
+  </div>
+</figure>
+<div class="latex moment">
+  \begin{aligned}
+    M_1 &= Fa+Fb \\
+    M_2 &= F(a+x)+F(b-x) \\
+        &= Fa+Fb
+  \end{aligned}
+</div>
+
+<div class="copy">My current understanding of ZMP is that we want to figure out a virtual constraint point so that it will result in zero moment for the entire multi-body system. As I discussed at the beginning, all moment analysis essentially is based on the center of mass, so if a virtual constraint point we find is close to the center of mass, it means there is a better chance that a multi-body system also has nearly zero moment and is stable.</div>

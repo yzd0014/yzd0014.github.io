@@ -1,0 +1,5 @@
+{% assign video_id = include.src | split: '/embed/' | last | split: '?' | first %}
+<figure class="movie">
+  <iframe title="{{ page.title | escape }} — demo {{ include.number }}" src="{{ include.src }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v={{ video_id }}">Watch on YouTube ↗</a></figcaption>
+</figure>

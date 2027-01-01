@@ -1,0 +1,28 @@
+---
+layout: project
+title: Collision Detection Optimization
+card_title: Space Hashing for Collision Detection
+description: C++
+permalink: /collision-optimization.html
+category: Physics & graphics
+importance: 5
+img: /assets/img/12_orig.png
+github: https://github.com/yzd0014/PhyiscsUpdate-NeighborList/blob/master/Engine/Physics/CollisionDetection.cpp
+---
+
+<h2>Introduction (<a href="https://github.com/yzd0014/PhyiscsUpdate-NeighborList/blob/master/Engine/Physics/CollisionDetection.cpp">Source Code</a>)</h2>
+
+<div class="copy">When I worked on the gameplay with my <a href="/3d-engine.html">custom 3D engine</a>, one problem I noticed was that my gameplay would freeze when the total number of objects reached 70 due to the physics update function where finding all collisions generates a runtime complexity of N^2. After I finished my gameplay project, I decided to make a separate project to just optimize this specific problem, and eventually I wrote a report for it as well. The goal is to make the simulation smooth on my four-year-old laptop with a dual-core CPU when there are 70 objects in the environment. The following includes some important notes from the process of doing the optimization.<ul>
+  <li>I tried OpenMP to parallelize all collision detections first, but my CPU only has two cores, and there is also a load balance issue, so the result with only OpenMP is not good enough.</li>
+  <li>The reason why the physics update function is really expensive is that every object has no idea of what other object is next to it. So by identifying this problem, I decided to use an algorithm I learned when I worked for the Chemistry Department at Auburn. </li>
+  <li>After the neighbor list function was applied, the simulation could already run smoothly even if there were more than 70 objects.</li>
+  <li>I used OpenMP on top of the neighbor list to eventually achieve my goal. </li>
+</ul></div>
+
+<h2>Brute Force + OpenMP vs. Neighbor List + OpenMP Comparison</h2>
+
+{% include video.liquid src="https://www.youtube.com/embed/NizpL69q4wY?wmode=opaque" number=1 %}
+
+<h2>Project Report</h2>
+
+{% include document.liquid file="collision-optimization.pdf" %}

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="post page">
+  <header class="post-header">
+    {% if page.section %}<a class="back" href="/research/">← Research</a>{% endif %}
+    <h1>{{ page.heading | default: page.title | escape }}</h1>
+    {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
+  </header>
+  <article>{{ content }}</article>
+</div>

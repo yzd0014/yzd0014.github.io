@@ -1,0 +1,16 @@
+{% capture full_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% unless page.url == '/' %}{{ page.title | escape }} · {% endunless %}{{ full_name }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/assets/img/axis.svg' | relative_url }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ full_name }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||''}catch(e){}</script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+{% if page.math %}
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<script defer src="/assets/katex/katex.min.js"></script>
+{% endif %}

@@ -1,0 +1,16 @@
+---
+layout: project
+title: Reader-Writer Problem
+card_title: Reader-Writer Problem Solver with Multithreading
+description: Java
+permalink: /sync.html
+category: Systems & parallel computing
+importance: 5
+github: https://github.com/yzd0014/Reader-Writer-problem-solution
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/Reader-Writer-problem-solution">Source Code</a>)</h2>
+
+<div class="copy">My solution was highly recognized by the professor. The overall rule is that a writer and a reader can’t access the buffer at the same time. Multiple writers can’t access the buffer at the same time, but multiple readers can access the buffer at the same time. So from the results printed by my program, you can see that a writing task’s end will always follow the same task’s start. Nothing is between them. This means that when a writer is active, nothing else can access the buffer, including other writers. Between a reader’s start and end, there may be some other reader’s start, but no writer’s start. This means that when a reader is active, other readers can be active simultaneously, but writers cannot. What was mentioned above is demonstrated in the video below.</div>
+
+{% include video.liquid src="https://www.youtube.com/embed/pcSeQY02z2k?wmode=opaque" number=1 %}

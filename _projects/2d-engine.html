@@ -1,0 +1,48 @@
+---
+layout: project
+title: Asteroids Powered by a Custom Game Engine
+card_title: Asteroids
+description: C++ / Custom Engine
+permalink: /2d-engine.html
+category: Electronic Games
+importance: 2
+img: /assets/img/asteroid.png
+github: https://github.com/yzd0014/Game-Engine
+---
+
+<a class="button download" href="https://drive.google.com/uc?id=17o1W25Qu0ZMPsVHpQbvxNnqRnZQor8XI&amp;export=download">PC Version Download ↗</a>
+
+<h2>Description (<a href="https://github.com/yzd0014/Game-Engine">Source Code</a>)</h2>
+
+<div class="copy">I implemented the basic components of modern game engines for my custom engine. It uses DirectX for graphics and Lua's API for loading files. The rest is developed from scratch. Asteroids is chosen to demonstrate the functionalities of my custom engine.</div>
+
+<div class="copy"><strong>Drag:</strong> It is always proportional to an object's velocity without explosion.</div>
+<div class="copy"><strong>Heap Manager:</strong> I implemented my own heap manager for my engine. Its job is to provide memory from the heap. Essentially, this is my own implementation of malloc() or new. The heap manager supports customized alignment and defragmentation. In my implementation, there is a regular allocator that can return a chunk of memory whose size is based on the user’s request. On top of the basic allocator, there is a fixed-size allocator.  At the same time, the regular allocator and the fixed-size allocator can be considered in parallel. It’s much faster for the fixed-size allocator to allocate and free memory.</div>
+<div class="copy"><strong>Reference Counting: </strong>A smart/weak pointer is implemented for easy resource management. That's also why I chose Asteroids to demonstrate my engine, as Asteroids requires me to constantly create and delete game objects during runtime to test the reference counting.</div>
+
+<div class="split">
+<div>
+<div class="copy"><strong>Prevent Penetration with Continuous Collision Detection</strong>:</div>
+<div class="copy">It takes objects' velocities into account. Thus, it can capture collisions that other collision detection algorithms, where collisions are detected statically, can't capture. In the video on the right, only one bullet is fired. The bullet's velocity is 500,000 pixels/s. The goal of this test is to make sure that when the bullet is really fast, the collision detection is still working properly. In the video, the bullet is bouncing back and forth between the asteroid and the ship, which means the bullet never gets a chance to go through either the asteroid or the ship.</div>
+</div>
+<div>
+{% include video.liquid src="https://www.youtube.com/embed/cDXY5A_fG5Y?wmode=opaque" number=1 %}
+</div>
+</div>
+
+<div class="copy"><strong>Deviations of Data Transformation:</strong> Regarding collision response, the main problem I tackled is the robustness of my collision algorithm. I designed a scenario to test collision response specifically. Three asteroids are affected by a force that is pointed toward the ship. So during tests, all three asteroids are always trying to penetrate the ship. The following video on the left shows that some of the three asteroids will eventually penetrate the ship, which is the problem that I need to prevent. The solution to this problem is to add two lines of code (lines 58 and 59) in Engine/EngineHigh/CollisionSystem/CollisionDetection.cpp. What causes the problem in the first place is that matrix multiplication that is used in the collision detection function will generate a deviation in the outcomes due to the use of floating-point numbers. This deviation will cause errors when two objects are just about to collide or have just collided. For example, when two objects are just about to collide, the distance between the two objects is zero. But due to the deviation, it can be a negative or positive number that is close to zero instead of zero, which misleads the collision detection function into generating wrong results. So these two lines of code will set the distance to zero manually when the distance is a number that is close to zero, which is what guarantees the robustness of the collision function. So instead of using epsilon in multiple places, doing this can cut off deviations in the first place, and they won't propagate anywhere else. The following video shows how the test goes after the two lines of code are added. Although the video is only two minutes long, in reality I ran the test for 30 minutes.</div>
+
+<div class="split equal">
+<div>
+<h2>Before defining zero dynamically</h2>
+{% include video.liquid src="https://www.youtube.com/embed/lN6VtiS9wB8?wmode=opaque" number=2 %}
+</div>
+<div>
+<h2>After defining zero dynamically</h2>
+{% include video.liquid src="https://www.youtube.com/embed/opUYNl0IAd8?wmode=opaque" number=3 %}
+</div>
+</div>
+
+<h2>Gameplay Demo</h2>
+
+{% include video.liquid src="https://www.youtube.com/embed/cDrTm_mcQ_0?wmode=opaque" number=4 %}

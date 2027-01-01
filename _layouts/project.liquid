@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="post page">
+  <header class="post-header">
+    <a class="back" href="/projects.html#{{ page.category | slugify }}">← {{ page.category | escape }}</a>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description != empty %}<p class="post-meta">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <article class="prose">{{ content }}</article>
+  <div class="more"><a href="/projects.html">← All projects</a></div>
+</div>

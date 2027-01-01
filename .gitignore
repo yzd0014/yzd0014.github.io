@@ -1,0 +1,13 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.DS_Store
+Thumbs.db
+*.log
+
+/assets/img/img-0149.jpg
+/assets/img/img-0150.jpg
+/assets/img/note-may-1-2020.png

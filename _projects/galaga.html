@@ -1,0 +1,32 @@
+---
+layout: project
+title: Galaga Remake with STM32F072B
+card_title: Galaga Game Implemented on an Embedded System
+description: C
+permalink: /galaga.html
+category: Computer engineering
+importance: 4
+img: /assets/img/06_orig.png
+github: https://github.com/yzd0014/Galaga/tree/master/Src
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/Galaga/tree/master/Src">Source Code</a>)</h2>
+
+<div class="copy">The gameplay of Galaga was built from scratch on an STM32F072B developer board. The lightweight graphics library provided by the vendor of the external display was tweaked specifically for the developer board. The communication between the developer board and the external display is based on SPI. The following are some major problems I needed to solve in order to make this game.<br/><ul>
+  <li>Figured out how the external display receives data on top of SPI.</li>
+  <li>The developer board doesn't have enough memory to allow double buffering. Also, SPI is the performance bottleneck. So I came up with a customized method to send pixel data to the external display.</li>
+  <li>Since the processor on the developer board doesn't have dedicated hardware to handle floating-point numbers, I used pseudo-fixed-point numbers where they were needed.</li>
+</ul></div>
+
+{% include video.liquid src="https://www.youtube.com/embed/T_Eg9-52oNw?wmode=opaque" number=1 %}
+
+<h2>Hardware Connections</h2>
+
+<div class="split equal">
+<div>
+<figure><a href="/assets/img/picture1_1_orig.png"><img src="/assets/img/picture1_1_orig.png" alt="Hardware connections" loading="lazy"></a></figure>
+</div>
+<div>
+<figure><a href="/assets/img/untitled-diagram-1_orig.png"><img src="/assets/img/untitled-diagram-1_orig.png" alt="Hardware connections" loading="lazy"></a></figure>
+</div>
+</div>

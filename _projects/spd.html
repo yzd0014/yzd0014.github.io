@@ -1,0 +1,17 @@
+---
+layout: project
+title: Stable PD Control
+card_title: Stable PD Control
+description: ''
+permalink: /spd.html
+category: Physics & graphics
+importance: 6
+img: /assets/img/spd.png
+github: https://github.com/yzd0014/GameEngineV2/blob/PDControl/HaloGame_/Halo/Custom%20Game%20Objects/DoublePendulums.cpp
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/GameEngineV2/blob/PDControl/HaloGame_/Halo/Custom%20Game%20Objects/DoublePendulums.cpp">Source Code</a>)</h2>
+
+<div class="copy">I implemented the example used in the <a href="https://www.cc.gatech.edu/~turk/my_papers/stable_pd.pdf">paper about PD control</a> (Jie Tan et al. 2011) by using a reduced coordinate system based on the Euler-Lagrange equation. The problem that a PD servo tries to solve is how to apply force to an articulated body so that its motion will be as close as possible to the reference motion of a target body. A simple approach is to have the force be proportional (Kp) to the state difference between the target body and the body driven by physics (proportional part) and to make damping (Kd) proportional to the rate of state change (also known as the velocity/derivative part). In order to make the physics body follow the target as much as possible, we want to increase Kp. However, given a simulation timestep, there is an upper bound for Kp before the simulation explodes. There is an analytical solution for Kp so that the physics body can catch the reference body immediately without overshooting to avoid an unstable simulation. However, computing the analytical solution is expensive. <br/>The idea of SPD (Stable PD control) is that, instead of having the driving force depend only on the states of the physics body and the target body, we also make the driving force a function of the simulation timestep by modeling equations about positions and velocities in an implicit manner. Because now our PD servo is aware of the simulation timestep, even if we choose a Kp that is extremely large, we won't overshoot. In the following video, the white pendulums are the reference body, and the red pendulums are the physics body. At step zero, the physics body is in its default position, and the reference body is initialized based on a periodic function. Thus, there is a fair amount of difference between the two bodies' states at the beginning. The first two video clips compare regular PD and SPD given the same Kp. They show that SPD reaches a stable state much more quickly than regular PD. The last video clip shows that when Kp is really large, the physics body almost follows the target body exactly.</div>
+
+{% include video.liquid src="https://www.youtube.com/embed/jl-76d4whug?wmode=opaque" number=1 %}

@@ -1,0 +1,20 @@
+<header class="mast">
+  <div class="container bar">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="/assets/img/axis.svg" width="36" height="36" alt="">{{ site.first_name }} {{ site.last_name }}</a>
+    <nav id="nav" aria-label="Main">
+      {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+      {% for p in sorted_pages %}
+        {% if p.nav %}
+          {% assign active = false %}
+          {% if p.url == page.url or page.section == p.title %}{% assign active = true %}{% endif %}
+          {% if page.collection == 'projects' and p.title == 'Projects' %}{% assign active = true %}{% endif %}
+          {% if page.collection == 'posts' and p.title == 'Blog' %}{% assign active = true %}{% endif %}
+          <a href="{{ p.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ p.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <button id="theme" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></svg>
+    </button>
+  </div>
+</header>

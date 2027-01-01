@@ -1,0 +1,18 @@
+---
+---
+<article class="paper" id="{{ entry.key }}">
+  <a class="paper-art" href="{{ entry.pdf }}" aria-label="Open paper">
+    <img src="{{ entry.preview | prepend: '/assets/img/' | relative_url }}" alt="Ball joint twist limit diagram" width="418" height="310">
+  </a>
+  <div>
+    <h3><a href="{{ entry.pdf }}">{{ entry.title }}</a></h3>
+    <p class="authors">{% for author in entry.author_array %}{% if forloop.first %}{{ author.last }}, {{ author.first }}{% else %}, {% if forloop.last %}and {% endif %}{{ author.first }} {{ author.last }}{% endif %}{% endfor %}.</p>
+    <p class="venue"><em>{{ entry.journal }}</em> {{ entry.volume }}.{{ entry.number }} ({{ entry.year }}): {{ entry.pages | replace: '--', '-' }}.</p>
+    <div class="actions">
+      <a class="button" href="{{ entry.pdf }}">Paper ↗</a>
+      <a class="button" href="{{ entry.code }}">Source Code ↗</a>
+      <button type="button" class="button cite" aria-controls="bib-{{ entry.key }}" aria-expanded="false">BibTeX</button>
+    </div>
+    <pre class="citation" id="bib-{{ entry.key }}" hidden>{% assign lines = entry.bibtex | newline_to_br | split: '<br />' %}{% for line in lines %}{% unless line contains '  preview =' or line contains '  selected =' or line contains '  code =' or line contains '  pdf =' %}{{ line | escape }}{% endunless %}{% endfor %}</pre>
+  </div>
+</article>

@@ -1,0 +1,23 @@
+---
+layout: project
+title: 3D Virtual World
+card_title: 3D Virtual World
+description: ''
+permalink: /opengl.html
+category: Physics & graphics
+importance: 7
+img: /assets/img/opengl.png
+github: https://github.com/yzd0014/3D-World-Construction
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/3D-World-Construction">Source Code</a>)</h2>
+
+<div class="copy">The following are major features I implemented only with native APIs provided by OpenGL without calling any other plugins.<ul>
+  <li>First-person camera.</li>
+  <li>Automated camera movement (cutscene effect). </li>
+  <li>Diffuse/specular/ambient lighting is enabled, and a spotlight is attached to the camera.</li>
+  <li>Automated tessellation for drawing rectangles. Also, the tessellation level is parameterized.</li>
+  <li>Simple collision detection by generating a terrain map. In the coordinate system, given an x value, I will be able to know what z value is valid or invalid (this was inspired by <a href="https://hoomd-blue.readthedocs.io/en/stable/nlist.html">the neighbor list function</a> to avoid unnecessary collision checks). </li>
+</ul></div>
+
+{% include video.liquid src="https://www.youtube.com/embed/He4WSc23BW8?wmode=opaque" number=1 %}

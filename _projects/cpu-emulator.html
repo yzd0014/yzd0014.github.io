@@ -1,0 +1,36 @@
+---
+layout: project
+title: Pipelined CPU Emulator
+card_title: Pipelined CPU Emulator
+description: C
+permalink: /cpu-emulator.html
+category: Computer engineering
+importance: 2
+img: /assets/img/02_orig.png
+github: https://github.com/yzd0014/CPU-Simulator/tree/master/cpu_simulator_forwarding
+---
+
+<h2>Description</h2>
+<p class="copy">CPU Emulator with Forwarding: <a href="https://github.com/yzd0014/CPU-Simulator/tree/master/cpu_simulator_forwarding">Source Code</a><br>CPU Emulator with Scoreboard: <a href="https://github.com/yzd0014/CPU-Simulator/tree/master/cpu_simulator_scoreboard">Source Code</a></p>
+
+<div class="split">
+<div>
+<div class="copy">The CPU emulator with forwarding simulates a five-stage CPU where forwarding is used to improve the efficiency of data hazard handling. The CPU emulator with a scoreboard was built upon the former one with a couple of major differences introduced by scoreboarding. A scoreboard is a hardware component in a CPU whose role is to keep track of the status of other hardware components like adders and multipliers in order to manage the execution of instructions in a pipeline and resolve internal dependencies. The following are the main features of the CPU emulator with a scoreboard.<ul>
+  <li>Designed my own assembly code, machine code and assembler.</li>
+  <li>Implemented a pipeline architecture with scoreboarding that enables out-of-order execution and resolves data hazards.</li>
+  <li>A scoreboard also enables parallel computing if multiple instructions use different functional units. </li>
+  <li>Simulated a pipeline-in-pipeline architecture for functional units. The following report compares the case where the scoreboard reserves an entire functional unit with the case where the scoreboard only reserves the first stage of a functional unit.</li>
+</ul></div>
+</div>
+<div>
+<figure><a href="/assets/img/screen-shot-2016-04-24-at-2-07-23-pm.png"><img src="/assets/img/screen-shot-2016-04-24-at-2-07-23-pm.png" alt="CPU pipeline" loading="lazy"></a></figure>
+</div>
+</div>
+
+<h2>CPU Emulator Demo</h2>
+
+{% include video.liquid src="https://www.youtube.com/embed/MQpwEpeGMgs?wmode=opaque" number=1 %}
+
+<h2>Project Report</h2>
+
+{% include document.liquid file="cpu-emulator.pdf" %}

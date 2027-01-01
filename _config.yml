@@ -1,0 +1,42 @@
+# Customized from al-folio v0.16.3. Keep permalink values stable for old bookmarks.
+title: blank
+first_name: Yitong
+last_name: Dai
+lang: en
+url: https://yzd0014.github.io
+baseurl: ""
+description: Yitong Dai — physics-based animation, computer graphics, and computer engineering.
+github_username: yzd0014
+include: ["_pages"]
+exclude: [assets/img/note-may-1-2020.png, assets/img/img-0149.jpg, assets/img/img-0150.jpg, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, bin, .github, scripts]
+collections:
+  projects:
+    output: true
+enable_project_categories: true
+lazy_loading_images: true
+plugins:
+  - jekyll-scholar
+  - jekyll-feed
+  - jekyll-sitemap
+scholar:
+  last_name: [Dai]
+  first_name: [Yitong]
+  style: apa
+  locale: en
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  query: "@*"
+  sort_by: year
+  order: descending
+  group_by: none
+  bibliography_list_tag: ol
+  bibliography_item_tag: li
+author: Yitong Dai
+feed:
+  path: feed.xml
+  title: Yitong Dai
+markdown: kramdown
+strict_front_matter: true
+liquid:
+  error_mode: strict

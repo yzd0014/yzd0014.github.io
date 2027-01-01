@@ -1,0 +1,11 @@
+---
+layout: page
+title: Blog
+permalink: /blog.html
+nav: true
+nav_order: 4
+latest_posts:
+  limit: 100
+---
+{% include latest_posts.liquid %}
+<a class="feed" href="{{ '/feed.xml' | relative_url }}">RSS feed ↗</a>

@@ -1,0 +1,33 @@
+---
+layout: page
+nav: true
+nav_order: 3
+title: Projects
+permalink: /projects.html
+display_categories:
+- Physics & graphics
+- Systems & parallel computing
+- Computer engineering
+- Electronic Games
+---
+
+<nav class="filters" aria-label="Project categories">
+  <a href="#all" aria-current="true">All</a>
+  {% for category in page.display_categories %}<a href="#{{ category | slugify }}">{{ category }}</a>{% endfor %}
+</nav>
+<div class="projects">
+  {% for category in page.display_categories %}
+  {% assign categorized_projects = site.projects | where: "category", category %}
+  {% assign sorted_projects = categorized_projects | sort: "importance" %}
+  <section id="{{ category | slugify }}" class="collection">
+    <h2 class="category">{{ category }}</h2>
+    <div class="project-grid">
+      {% for project in sorted_projects %}
+        {% include projects.liquid %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<div class="section-head"><h2>Publications and Research Activities</h2></div>
+{% include selected_papers.liquid %}

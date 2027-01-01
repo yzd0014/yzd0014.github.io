@@ -1,0 +1,7 @@
+{% assign doc_url = include.file | prepend: '/assets/pdf/' | relative_url %}
+<div class="document">
+  <a class="button filled" href="{{ doc_url }}">{{ include.label | default: "Open report" }} (PDF) ↗</a>
+  <object data="{{ doc_url }}" type="application/pdf" aria-label="{{ page.title | escape }} PDF">
+    <a href="{{ doc_url }}">Download PDF</a>
+  </object>
+</div>

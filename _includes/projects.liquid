@@ -1,0 +1,11 @@
+<a class="project-card" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+  {% if project.img %}
+    {% include figure.liquid loading="lazy" path=project.img alt="" class="card-img" %}
+  {% else %}
+    <div class="type-art" aria-hidden="true">{% case project.permalink %}{% when '/sync.html' %}R ⇄ W{% when '/ios.html' %}@{% when '/poisson.html' %}−∆u{% else %}{{ project.title | slice: 0, 1 }}{% endcase %}</div>
+  {% endif %}
+  <div class="card-body">
+    <h3>{{ project.card_title | default: project.title | escape }}</h3>
+    {% if project.description != empty %}<p>{{ project.description | escape }}</p>{% endif %}
+  </div>
+</a>

@@ -1,0 +1,50 @@
+---
+layout: project
+math: true
+title: Deformable Objects Simulation
+card_title: Implicit Integration Solved by Projective Dynamics
+description: C++
+permalink: /cloth-sim.html
+category: Physics & graphics
+importance: 1
+img: /assets/img/08_orig.png
+featured: 1
+github: https://github.com/yzd0014/GameEngineV2/blob/FEM/HaloGame_/Halo/Custom%20Game%20Objects/JellyCube.h
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/GameEngineV2/blob/FEM/HaloGame_/Halo/Custom%20Game%20Objects/JellyCube.h">Source Code</a>)</h2>
+
+<div class="copy">Both demos are implemented in my <a href="/3d-engine.html">custom 3D game engine</a>. They are meant to showcase the results of implicit Euler integration solved by projective dynamics. The beauty of projective dynamics is that, instead of using energy potential to measure deformation, it measures states that are used to compute energy potential. The measurement in terms of how far each vertex is away from its rest pose is distilled from energy potential. This means that regardless of what material model is used, the process of solving an implicit integration can be very similar. This is because we can always choose the same metric for the severity of deformation whose derivative is also easy to compute. In the following two demos, the jelly cube is based on the finite element method, and the cloth simulation is based on a mass-spring model. The equations below are used for the jelly cube demo, and the cloth simulation has very similar ones for the reason I mentioned earlier.</div>
+
+<section class="equations solvers" aria-label="Projective dynamics equations">
+  <h3>Local solver</h3>
+  <div class="latex">
+    \begin{aligned}
+      F_i &= x S_i D_{m_i}^{-1} \\
+      F_i &= U S V^{\mathsf T} \\
+      R_i &= U V^{\mathsf T}
+    \end{aligned}
+  </div>
+  <h3>Global solver</h3>
+  <div class="latex">
+    \begin{aligned}
+      \operatorname*{arg\,min}_{x}\, g(x)
+        &= \frac{1}{2h^2}\,\lVert x-y\rVert^2 \\
+        &\quad + \sum_i \lVert x S_i D_{m_i}^{-1} - R_i\rVert^2 \\
+        &\quad + g\,x\,m
+    \end{aligned}
+  </div>
+  <div class="latex">\text{where}\quad y=2x_n-x_{n-1}</div>
+</section>
+
+<div class="copy">In the local solver, <span class="latex">R</span> is the best-fit rotation, which can be obtained by applying SVD decomposition to the deformation gradient. This <span class="latex">R</span> gives us a valid configuration that is also the closest one to the current configuration inside the manifold for each element of the finite element system by the definition of "the best-fit rotation". Since implicit integration will result in a non-linear system of equations, it can be converted to an optimization problem which is shown by the equation in the global solver above. The first term represents the tendency of each vertex to maintain its current motion state based on Newtonian dynamics. The second term indicates the tendency of a deformable object to go back to its rest pose. The third term reflects the tendency toward a reduction in gravitational potential.</div>
+<div class="copy">Furthermore, another way to interpret the global solver above is that <span class="latex">y</span> and <span class="latex">R</span> are constraints and <span class="latex">g(x)</span> represents the total distance from the current configuration to each constraint. The idea of satisfying constraints is very similar to position-based dynamics (PBD). When the total distance is minimized by the global solver, it means that all constraints are satisfied as much as possible at the same time. The difference between projective dynamics and PBD is that PBD satisfies each constraint one by one.</div>
+
+<div class="split equal">
+<div>
+{% include video.liquid src="https://www.youtube.com/embed/5XYKl2jReH8?wmode=opaque" number=1 %}
+</div>
+<div>
+{% include video.liquid src="https://www.youtube.com/embed/mon_Pl-QfVA?wmode=opaque" number=2 %}
+</div>
+</div>

@@ -1,0 +1,22 @@
+---
+layout: project
+title: Poisson's Equation Solver
+card_title: Parallel Poisson's Equation Solver
+description: C++ / MPI / OpenMP
+permalink: /poisson.html
+category: Systems & parallel computing
+importance: 2
+github: https://github.com/yzd0014/Possion-Solver/blob/master/Poss.cpp
+---
+
+<h2>Description (<a href="https://github.com/yzd0014/Possion-Solver/blob/master/Poss.cpp">Source Code</a>)</h2>
+
+<div class="copy"><ul>
+  <li>Solved Poisson's equation -∆u(X) = sin(2𝜋x)sin(2𝜋y)sin(2𝜋z) ∀X∈𝛺, u(X) = 0 on ∂𝛺 by using an iterative solver called the <a href="https://en.wikipedia.org/wiki/Jacobi_method">Jacobi method</a> with MPI &amp; OpenMP. 𝛺 represents the domain where the equation is valid. ∂𝛺 is the boundary condition that gives the equation a unique solution.</li>
+  <li>MPI network communication was overlapped with the actual computation to improve the efficiency.</li>
+  <li>For all the elements on the surface of a cube, I put them into one array and sent them together instead of sending them individually to minimize the MPI communication cost.</li>
+</ul></div>
+
+<h2>Strong &amp; Weak Scalability</h2>
+
+{% include document.liquid file="poisson.pdf" %}
