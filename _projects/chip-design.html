@@ -1,5 +1,6 @@
 ---
 layout: project
+math: true
 title: Pebble Game Microprocessor Featuring AI Driven by the Min-Max Algorithm
 card_title: Pebble Game Microprocessor Design
 description: Verilog
@@ -19,7 +20,7 @@ github: https://github.com/yzd0014/AI-Chip/blob/master/AI_chip.v
 
 <div class="split">
 <div>
-<div class="copy">The Min-Max is also known as Alpha-Beta. I wrote a software version of the Min-Max <a href="https://github.com/yzd0014/Pebble-Game">(source code)</a> that later was used to test my hardware solution and do a performance comparison. The software version has the pruning feature to improve performance. The Min-Max algorithm is used to simulate competition between two players in order to predict what the best next move is for one of the two players. The graph on the right shows how the Min-Max algorithm with pruning works.</div>
+<div class="copy">The Min-Max is also known as <span class="latex">\alpha\text{-}\beta</span>. I wrote a software version of the Min-Max <a href="https://github.com/yzd0014/Pebble-Game">(source code)</a> that later was used to test my hardware solution and do a performance comparison. The software version has the pruning feature to improve performance. The Min-Max algorithm is used to simulate competition between two players in order to predict what the best next move is for one of the two players. The graph on the right shows how the Min-Max algorithm with pruning works.</div>
 <div class="copy">The rule of this game is that there is a game board with two rows and any number of columns that can be defined by users. In my implementation, the bottom row belongs to the user, and the top one belongs to the user's opponent, which is AI. At the beginning, every square (the intersection of a column and a row) in the game board will have a certain number of pebbles, which can also be defined by users. A user and his opponent will take turns selecting one square in their respective rows. Every time, pebbles in the selected square will be distributed to other squares clockwise. In other words, the square that is next to the selected square in the clockwise direction will receive one of the pebbles in the selected square. The next square will also get one of the remaining pebbles in the selected square until all the pebbles in the selected square are distributed. The game will end when one of the two players has no pebbles in his own row.</div>
 </div>
 <div>
