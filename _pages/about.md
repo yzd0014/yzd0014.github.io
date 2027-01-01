@@ -6,7 +6,7 @@ nav_order: 1
 permalink: /
 subtitle: Physics-based animation
 profile:
-  image: dsc-0147.jpg
+  image: portrait-v2.jpg
   align: right
   image_circular: true
 selected_papers: true

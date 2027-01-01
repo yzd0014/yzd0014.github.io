@@ -38,8 +38,10 @@ img{display:block;max-width:100%;height:auto}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) min(28%,285px);grid-template-rows:auto 1fr;column-gap:8%;align-items:center;padding:clamp(48px,5.25vw,82px) 0 0}
 .profile{grid-column:2;grid-row:1/3;position:relative;align-self:center;margin:0 6%}
 .profile figure{position:relative}
-.portrait{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 27%;background:white}
-.round{border-radius:50%}
+.profile figure:has(> .round){overflow:hidden;border-radius:50%}
+.portrait{width:100%;aspect-ratio:1;object-fit:cover;object-position:left center;background:white}
+/* Show a 450px square starting 40px below the top of the 558px-tall portrait. */
+.portrait[src$="/portrait-v2.jpg"]{transform-origin:top left;transform:translateY(-8.889%) scale(1.24)}
 .profile::before{content:"";position:absolute;border:1px solid var(--line);inset:-6%;border-radius:50%}
 .kicker,.post-meta,.card-body p,.back{color:var(--accent);font-size:.81rem;font-weight:610}
 .kicker{text-transform:uppercase;letter-spacing:.15em;display:flex;align-items:center;gap:11px}
