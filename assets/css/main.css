@@ -40,8 +40,7 @@ img{display:block;max-width:100%;height:auto}
 .profile figure{position:relative}
 .portrait{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 27%;background:white}
 .round{border-radius:50%}
-.profile::before,.profile::after{content:"";position:absolute;border:1px solid var(--line);inset:-6%;border-radius:50%}
-.profile::after{inset:7% 9% auto auto;border:4px solid var(--paper);background:var(--detail);width:11px;height:11px}
+.profile::before{content:"";position:absolute;border:1px solid var(--line);inset:-6%;border-radius:50%}
 .kicker,.post-meta,.card-body p,.back{color:var(--accent);font-size:.81rem;font-weight:610}
 .kicker{text-transform:uppercase;letter-spacing:.15em;display:flex;align-items:center;gap:11px}
 .kicker::before{content:"";height:2px;width:28px;background:var(--detail)}
@@ -145,7 +144,6 @@ figcaption{margin-top:6px}
  .intro h1{font-size:clamp(2.55rem,10.8vw,3.65rem);margin:8px 0 0}
  .kicker{font-size:.63rem;letter-spacing:.12em;gap:6px}
  .kicker::before{width:14px}
- .profile::after{border-width:2px;width:7px;height:7px}
  .section-head{margin-top:42px;padding-bottom:13px}
  h2{font-size:1.65rem}
  .paper{grid-template-columns:1fr;gap:18px;padding:24px 0}
