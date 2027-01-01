@@ -10,6 +10,5 @@ img: /assets/img/14_orig.png
 github: https://github.com/yzd0014/Graph-Coloring/blob/main/GraphColoring/main.cu
 ---
 
-<h2>Summary (<a href="https://github.com/yzd0014/Graph-Coloring/blob/main/GraphColoring/main.cu">Source Code</a> - <a href="https://drive.google.com/uc?export=download&amp;id=1jYY6Yui4vSjF6bVAXKS70Hz6NuqKYOmz">Executable</a>)</h2>
-
-{% include document.liquid file="graph-coloring.pdf" %}
+{% capture report_links %}<a href="{{ page.github | escape }}">Source Code</a> - <a href="https://drive.google.com/uc?export=download&amp;id=1jYY6Yui4vSjF6bVAXKS70Hz6NuqKYOmz">Executable</a>{% endcapture %}
+{% include document.liquid file="graph-coloring.pdf" links=report_links %}
