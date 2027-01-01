@@ -15,7 +15,9 @@ const filters = [...document.querySelectorAll('.filters a')];
 if (filters.length) {
   const sections = [...document.querySelectorAll('.collection')];
   function applyFilter() {
-    const current = filters.some(link => link.hash === location.hash) ? location.hash : '#all';
+    // Preserve the category link used before the Projects page was reorganized.
+    const hash = location.hash === '#systems-parallel-computing' ? '#parallel-computing' : location.hash;
+    const current = filters.some(link => link.hash === hash) ? hash : '#all';
     for (const link of filters) link.setAttribute('aria-current', String(link.hash === current));
     for (const section of sections) section.hidden = current !== '#all' && current !== '#' + section.id;
   }

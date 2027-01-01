@@ -8,7 +8,7 @@ baseurl: ""
 description: Yitong Dai — physics-based animation, computer graphics, and computer engineering.
 github_username: yzd0014
 include: ["_pages"]
-exclude: [assets/img/note-may-1-2020.png, assets/img/img-0149.jpg, assets/img/img-0150.jpg, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, bin, .github, scripts]
+exclude: [assets/img/database.png, assets/img/spd.png, assets/img/opengl.png, assets/img/13_orig.png, assets/img/note-may-1-2020.png, assets/img/img-0149.jpg, assets/img/img-0150.jpg, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, bin, .github, scripts]
 collections:
   projects:
     output: true

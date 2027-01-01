@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Hospital database</title>
+  <desc id="desc">An illustration of linked patient, admission and treatment records.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#c6d7ef"/>
+    </pattern>
+    <linearGradient id="db" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#003a9e"/><stop offset=".55" stop-color="#0063f5"/><stop offset="1" stop-color="#004cc7"/>
+    </linearGradient>
+    <g id="table">
+      <rect width="280" height="152" rx="14" fill="#fff" stroke="#85a4cf" stroke-width="3"/>
+      <path d="M0 14Q0 0 14 0H266Q280 0 280 14V56H0Z" fill="#0b1c38"/>
+      <path d="M0 104H280M62 56V152" stroke="#c3d4eb" stroke-width="3"/>
+      <path d="M25 80H37M25 128H37" stroke="#0063f5" stroke-width="10" stroke-linecap="round"/>
+      <path d="M89 80H229M89 128H189" stroke="#aec3e0" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="800" height="600" fill="#edf4ff"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <g fill="none" stroke="#0063f5" stroke-width="6" stroke-linejoin="round">
+    <path d="M330 152H400V207H470M330 446H400V398H470M190 228V370"/>
+  </g>
+  <g fill="#fff" stroke="#0063f5" stroke-width="5">
+    <circle cx="400" cy="152" r="9"/><circle cx="400" cy="446" r="9"/><circle cx="190" cy="300" r="9"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="31" fill="white">
+    <use href="#table" x="50" y="76"/>
+    <text x="74" y="115">Patients</text>
+    <use href="#table" x="50" y="370"/>
+    <text x="74" y="409">Admissions</text>
+    <use href="#table" x="470" y="370"/>
+    <text x="494" y="409">Treatments</text>
+  </g>
+  <g fill="url(#db)" stroke="#edf4ff" stroke-width="6">
+    <path d="M470 129V260C470 330 750 330 750 260V129Z"/>
+    <path d="M470 194C470 265 750 265 750 194" fill="none"/>
+    <ellipse cx="610" cy="129" rx="140" ry="52" fill="#0063f5"/>
+  </g>
+  <path d="M610 105V153M569 129H651" stroke="#fff" stroke-width="20"/>
+  <g fill="white"><circle cx="504" cy="198" r="6"/><circle cx="504" cy="264" r="6"/></g>
+</svg>
